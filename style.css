@@ -855,7 +855,6 @@ spline-viewer::part(logo) {
     display: flex;
     justify-content: center;
     align-items: center;
-    mix-blend-mode: screen;
     position: relative;
     overflow: visible; /* Let the shadow naturally fade out without sharp box cuts! */
 }
@@ -867,17 +866,15 @@ spline-viewer::part(logo) {
     height: 100%;
     border: none;
     flex-shrink: 0;
-    transform: none; /* Keep it perfectly centered */
+    transform: scale(0.85); /* Shrinks the robot down inside the container */
     
     /* 
-       The ultimate soft horizontal mask!
-       - Left 20% is fully transparent (completely hides "ION S" text).
-       - Right 15% is fully transparent (completely hides Spline logo).
-       - The center (30% to 70%) is 100% solid, protecting the Robot Arm.
-       - The transitions (20%-30% and 70%-85%) create a beautiful soft fade for the floor shadow!
+       Mask is now much wider to fit the new robot!
+       - The entire left 85% is 100% solid (Robot is safe).
+       - Only the very right 15% fades out to hide the Spline logo.
     */
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 22%, black 32%, black 68%, transparent 85%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, transparent 22%, black 32%, black 68%, transparent 85%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, black 0%, black 85%, transparent 100%);
+    mask-image: linear-gradient(to right, black 0%, black 85%, transparent 100%);
 }
 
 .contact-content {
