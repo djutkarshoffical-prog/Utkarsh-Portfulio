@@ -278,19 +278,21 @@ body {
 
 .nav-github-btn {
     padding: 8px 25px;
-    border: 1px solid var(--accent-secondary);
+    border: 1px solid var(--accent-primary);
     border-radius: 30px;
-    color: var(--accent-secondary);
+    color: var(--text-primary);
     text-decoration: none;
     font-size: 0.95rem;
     font-weight: 500;
     transition: 0.3s;
     background: transparent;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.1);
 }
 
 .nav-github-btn:hover {
-    background: rgba(112, 0, 255, 0.1);
-    box-shadow: 0 0 15px rgba(112, 0, 255, 0.3);
+    background: rgba(0, 240, 255, 0.1);
+    color: var(--accent-primary);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
     transform: translateY(-2px);
 }
 
@@ -858,19 +860,24 @@ spline-viewer::part(logo) {
     overflow: visible; /* Let the shadow naturally fade out without sharp box cuts! */
 }
 
-/* No more hacky pseudo-element erasers! */
+/* Removed black erasers entirely to avoid sharp box cuts */
 
 .contact-animation iframe {
-    /* Make the canvas wider so the shadow naturally fades out on the floor */
-    width: 135%;
-    height: 105%;
+    width: 100%;
+    height: 100%;
     border: none;
     flex-shrink: 0;
-    transform: translateX(-15%);
+    transform: none; /* Keep it perfectly centered */
     
-    /* Horizontal fade only! Hides the text on the left and logo on the right, but keeps the arm 100% solid! */
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%, black 80%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, black 15%, black 80%, transparent 100%);
+    /* 
+       The ultimate soft horizontal mask!
+       - Left 20% is fully transparent (completely hides "ION S" text).
+       - Right 15% is fully transparent (completely hides Spline logo).
+       - The center (30% to 70%) is 100% solid, protecting the Robot Arm.
+       - The transitions (20%-30% and 70%-85%) create a beautiful soft fade for the floor shadow!
+    */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 22%, black 32%, black 68%, transparent 85%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, transparent 22%, black 32%, black 68%, transparent 85%, transparent 100%);
 }
 
 .contact-content {
