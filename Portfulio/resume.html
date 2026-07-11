@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Utkarsh Dharmik</title>
+    <style>
+        body { 
+            margin: 0; 
+            padding: 20px 0; 
+            background-color: #111; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            min-height: 100vh;
+            cursor: pointer;
+        }
+        #pdf-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+        }
+        canvas { 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
+            max-width: 95%; 
+            height: auto; 
+            border-radius: 4px;
+            cursor: default;
+        }
+        .loading {
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            margin-top: 50px;
+        }
+    </style>
+    <!-- Include PDF.js from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+</head>
+<body>
+    <div id="loading-msg" class="loading">Loading Resume...</div>
+    <div id="pdf-container"></div>
+
+    <script>
+        // URL of your PDF
+        const url = 'resume.pdf';
+        
+        // Set worker source
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+
+        // Fetch and render the PDF
+        const loadingTask = pdfjsLib.getDocument(url);
+        
+        loadingTask.promise.then(pdf => {
+            // Hide loading message
+            document.getElementById('loading-msg').style.display = 'none';
+            
+            const container = document.getElementById('pdf-container');
+            
+            // Loop through all pages
+            for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                pdf.getPage(pageNum).then(page => {
+                    const scale = 2.0; // Increase base scale for better resolution
+                    const viewport = page.getViewport({scale: scale});
+
+                    // Create canvas for each page
+                    const canvas = document.createElement('canvas');
+                    const context = canvas.getContext('2d');
+                    
+                    // Handle high-DPI displays to prevent blurriness
+                    const outputScale = window.devicePixelRatio || 1;
+                    
+                    canvas.width = Math.floor(viewport.width * outputScale);
+                    canvas.height = Math.floor(viewport.height * outputScale);
+                    canvas.style.width = Math.floor(viewport.width) + "px";
+                    canvas.style.height = Math.floor(viewport.height) + "px";
+                    
+                    // Append canvas to container in the correct order using CSS order
+                    canvas.style.order = pageNum;
+                    container.appendChild(canvas);
+
+                    const transform = outputScale !== 1 
+                        ? [outputScale, 0, 0, outputScale, 0, 0] 
+                        : null;
+
+                    // Render PDF page into canvas context
+                    const renderContext = {
+                        canvasContext: context,
+                        transform: transform,
+                        viewport: viewport
+                    };
+                    page.render(renderContext);
+                });
+            }
+        }).catch(error => {
+            document.getElementById('loading-msg').innerText = 'Error loading PDF: ' + error.message;
+            console.error('Error: ', error);
+        });
+
+        // Add click listener to background to return to index.html
+        document.body.addEventListener('click', function(event) {
+            // Check if the clicked element is NOT a canvas (the PDF itself)
+            if (event.target.tagName.toLowerCase() !== 'canvas') {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>

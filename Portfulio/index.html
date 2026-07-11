@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utkarsh Dharmik | Advanced Portfolio</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Spline 3D Viewer -->
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.98/build/spline-viewer.js"></script>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">INITIALIZING...</div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <canvas id="cursor-trail-canvas"></canvas>
+
+    <!-- Background Canvas for Particles -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar glass-effect">
+        <a href="#home" class="logo">UTX<span class="dot">.</span></a>
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-item">Home</a></li>
+            <li><a href="#about" class="nav-item">About</a></li>
+            <li><a href="#skills" class="nav-item">Skills</a></li>
+            <li><a href="#projects" class="nav-item">Projects</a></li>
+            <li><a href="#education" class="nav-item">Education</a></li>
+            <li><a href="#experience" class="nav-item">Experience</a></li>
+            <li><a href="#contact" class="nav-item">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+            <a href="https://github.com/utkarshdharm977-hash" target="_blank" class="nav-github-btn">Github Profile</a>
+            <div class="hamburger">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- Spline 3D Animation Background -->
+        <div class="spline-container">
+            <spline-viewer url="https://prod.spline.design/967aeTPJEy3laovF/scene.splinecode"></spline-viewer>
+        </div>
+        
+        <div class="hero-content">
+            <p class="greeting reveal">Hello World, I am</p>
+            <h1 class="hero-title reveal">Utkarsh Dharmik</h1>
+            <h2 class="typewriter reveal">Frontend Developer | Aspiring Data Analyst</h2>
+            <p class="hero-desc reveal">Building responsive web applications and transforming data into meaningful insights. Passionate about creating modern, user-friendly, and data-driven solutions.</p>
+            <div class="hero-btns reveal">
+                <a href="#projects" class="btn primary magnetic">View Projects <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#contact" class="btn secondary magnetic">Contact Me</a>
+                <a href="resume.html" class="btn secondary magnetic"><i class="fa-solid fa-file-lines" style="margin-right: 8px;"></i>View Resume</a>
+            </div>
+        </div>
+        <div class="scroll-indicator premium-scroll">
+            <div class="chevron"></div>
+            <div class="chevron"></div>
+            <div class="chevron"></div>
+            <p>Scroll Down</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section-padding">
+        <div class="container">
+            <h2 class="section-title reveal">About <span class="highlight">Me</span></h2>
+            <div class="about-grid">
+                <div class="about-image reveal" data-tilt>
+                    <img src="IMG_20260405_220800_253.jpg.jpeg" alt="Utkarsh Dharmik" class="about-img">
+                </div>
+            <div class="about-content reveal">
+                <div class="about-text">
+                    <h3 class="gradient-text" style="font-size: 2rem; margin-bottom: 20px;">Transforming Ideas into Digital Solutions</h3>
+                    <p style="text-align: justify;">Passionate Data Science student with Web Development internship experience and a strong interest in Data Analytics. Skilled in JavaScript, SQL, Power BI, Excel, HTML, CSS, and React. Passionate about building modern web applications, analyzing data, and continuously learning new technologies.</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <h4 class="counter" data-target="10">0</h4>
+                            <p>Projects Completed</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4 class="counter" data-target="5">0</h4>
+                            <p>Internships Completed</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4 class="counter" data-target="100">100%</h4>
+                            <p>Learning Commitment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills section-padding">
+        <div class="container">
+            <h2 class="section-title reveal">My <span class="highlight">Skills</span></h2>
+            <div class="skills-category-grid">
+                
+                <!-- Category 1: Frontend -->
+                <div class="skill-category-card glass-card reveal">
+                    <h3>Frontend</h3>
+                    <div class="skill-badges">
+                        <div class="skill-badge"><i class="fa-brands fa-react"></i> React JS</div>
+                        <div class="skill-badge"><i class="fa-brands fa-html5"></i> HTML</div>
+                        <div class="skill-badge"><i class="fa-brands fa-css3-alt"></i> CSS</div>
+                        <div class="skill-badge"><i class="fa-brands fa-js"></i> JavaScript</div>
+                    </div>
+                </div>
+
+                <!-- Category 2: Backend -->
+                <div class="skill-category-card glass-card reveal" style="transition-delay: 0.1s;">
+                    <h3>Backend</h3>
+                    <div class="skill-badges">
+                        <div class="skill-badge"><i class="fa-brands fa-node-js"></i> Node.js</div>
+                        <div class="skill-badge"><i class="fa-brands fa-node"></i> Express.js</div>
+                        <div class="skill-badge"><i class="fa-solid fa-leaf"></i> MongoDB</div>
+                        <div class="skill-badge"><i class="fa-brands fa-python"></i> Python</div>
+                    </div>
+                </div>
+
+                <!-- Category 3: Data Analysis -->
+                <div class="skill-category-card glass-card reveal" style="transition-delay: 0.2s;">
+                    <h3>Data Analysis</h3>
+                    <div class="skill-badges">
+                        <div class="skill-badge"><i class="fa-solid fa-database"></i> SQL</div>
+                        <div class="skill-badge"><i class="fa-solid fa-chart-pie"></i> Power BI</div>
+                        <div class="skill-badge"><i class="fa-solid fa-file-excel"></i> Excel</div>
+                    </div>
+                </div>
+
+                <!-- Category 4: Others -->
+                <div class="skill-category-card glass-card reveal" style="transition-delay: 0.3s;">
+                    <h3>Others</h3>
+                    <div class="skill-badges">
+                        <div class="skill-badge"><i class="fa-brands fa-git-alt"></i> Git</div>
+                        <div class="skill-badge"><i class="fa-brands fa-github"></i> GitHub</div>
+                        <div class="skill-badge"><i class="fa-solid fa-code-branch"></i> VS Code</div>
+                        <div class="skill-badge"><i class="fa-brands fa-figma"></i> Figma</div>
+                        <div class="skill-badge"><i class="fa-solid fa-file-powerpoint"></i> PowerPoint</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects section-padding">
+        <div class="container">
+            <h2 class="section-title reveal">Featured <span class="highlight">Projects</span></h2>
+            
+            <!-- Swiper Container -->
+            <div class="swiper projects-swiper reveal">
+                <div class="swiper-wrapper">
+                    
+                    <!-- Project 1 -->
+                    <div class="swiper-slide">
+                        <div class="project-card glass-card">
+                            <div class="project-img" style="background: url('intern.png') center/cover;">
+                                <div class="img-overlay"></div>
+                                <div class="project-links">
+                                    <a href="https://djutkarshoffical-prog.github.io/internx-portal/" class="btn-icon magnetic" target="_blank"><i class="fa-solid fa-link"></i></a>
+                                    <a href="https://github.com/djutkarshoffical-prog/internx-portal" class="btn-icon magnetic" target="_blank"><i class="fa-brands fa-github"></i></a>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3 style="font-size: 1.1rem; line-height: 1.3; margin-bottom: 10px;">INTERNSHIP MONITORING AND PROGRESS TRACKING SYSTEM</h3>
+                                <p>A Next-Generation, Glassmorphic Monitoring And Progress Tracking System Designed For Student Interns, Professional Mentors, And Cohort Coordinators.</p>
+                                <div class="tags">
+                                    <span>HTML</span> <span>CSS</span> <span>JavaScript</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="swiper-slide">
+                        <div class="project-card glass-card">
+                            <div class="project-img style2" style="background: url('Sales.jpeg') center/cover;">
+                                <div class="img-overlay"></div>
+                                <div class="project-links">
+                                    <a href="https://djutkarshoffical-prog.github.io/Sales-forecasting-system/" class="btn-icon magnetic" target="_blank"><i class="fa-solid fa-link"></i></a>
+                                    <a href="https://github.com/djutkarshoffical-prog/Sales-forecasting-system" class="btn-icon magnetic" target="_blank"><i class="fa-brands fa-github"></i></a>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3 style="font-size: 1.1rem; line-height: 1.3; margin-bottom: 10px;">SALES FORECASTING SYSTEM</h3>
+                                <p>A data-driven forecasting system leveraging machine learning to predict future sales trends and patterns.</p>
+                                <div class="tags">
+                                    <span>Python</span> <span>Machine Learning</span> <span>Data Analysis</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="swiper-slide">
+                        <div class="project-card glass-card">
+                            <div class="project-img style3" style="background: url('phone.jpg') center/cover;">
+                                <div class="img-overlay"></div>
+                                <div class="project-links">
+                                    <a href="https://djutkarshoffical-prog.github.io/Phone-Detector-/" class="btn-icon magnetic" target="_blank"><i class="fa-solid fa-link"></i></a>
+                                    <a href="https://github.com/djutkarshoffical-prog/Phone-Detector-" class="btn-icon magnetic" target="_blank"><i class="fa-brands fa-github"></i></a>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3 style="font-size: 1.1rem; line-height: 1.3; margin-bottom: 10px;">PHONE DETECTOR</h3>
+                                <p>An application utilizing object detection models to accurately identify phones in images or video streams.</p>
+                                <div class="tags">
+                                    <span>Computer Vision</span> <span>Python</span> <span>AI</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="swiper-slide">
+                        <div class="project-card glass-card">
+                            <div class="project-img style4" style="background: url('Vision.png') center/cover;">
+                                <div class="img-overlay"></div>
+                                <div class="project-links">
+                                    <a href="https://djutkarshoffical-prog.github.io/VisionAcademy/" class="btn-icon magnetic" target="_blank"><i class="fa-solid fa-link"></i></a>
+                                    <a href="https://github.com/djutkarshoffical-prog/VisionAcademy" class="btn-icon magnetic" target="_blank"><i class="fa-brands fa-github"></i></a>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3 style="font-size: 1.1rem; line-height: 1.3; margin-bottom: 10px;">VISION ACADEMY OF EDUCATION KHAPAA</h3>
+                                <p>An educational platform designed for Vision Academy, providing academic resources and institution details.</p>
+                                <div class="tags">
+                                    <span>Web Development</span> <span>HTML/CSS</span> <span>JavaScript</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- Swiper Pagination -->
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education section-padding">
+        <div class="container">
+            <h2 class="section-title reveal">Education</h2>
+            <p class="section-subtitle reveal" style="text-align: center; color: var(--text-secondary); margin-bottom: 50px; font-size: 1.1rem; max-width: 800px; margin-left: auto; margin-right: auto;">My education has been a journey of self-discovery and growth. My educational details are as follows.</p>
+            <div class="timeline">
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item left reveal">
+                    <img src="JD CLG.jpg" class="timeline-img" alt="JD College">
+                    <div class="timeline-content glass-card magnetic">
+                        <span class="timeline-date">2024 - 2028</span>
+                        <h3 style="font-size: 1.2rem;">JD COLLAGE OF ENGINEERING AND MANAGEMENT, NAGPUR</h3>
+                        <h4 style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 15px;">Bachelor of Technology - BTech, CSE ( Data Science )</h4>
+                        <p style="margin-bottom: 10px; font-size: 0.9rem; color: var(--text-primary); font-weight: 600;">Grade: 9.20 CGPA</p>
+                        <p style="text-align: justify;">I am Pursuing a Bachelor's degree in CSE ( Data Science ) at JD Collage of Engineering and Management, Nagpur. I have completed 4 semesters and have a CGPA of 9.20. I have taken courses in Data Structures, Algorithms, Object-Oriented Programming, Database Management Systems, Operating Systems, and Computer Networks, among others.</p>
+                    </div>
+                </div>
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item right reveal">
+                    <img src="Jawahar clg.jpeg" class="timeline-img" alt="Jawahar College">
+                    <div class="timeline-content glass-card magnetic">
+                        <span class="timeline-date">Aug 2022 - Apr 2024</span>
+                        <h3 style="font-size: 1.2rem;">JAWAHAR JUNIOR ART & SCIENCE COLLAGE, KHAPA</h3>
+                        <h4 style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 15px;">(XII)</h4>
+                        <p style="margin-bottom: 10px; font-size: 0.9rem; color: var(--text-primary); font-weight: 600;">Grade: 65.67%</p>
+                        <p style="text-align: justify;">I completed my class 12 high school education at JAWAHAR JUNIOR ART & SCIENCE COLLAGE where I studied Science with Physics, chemistry, Maths and Biology .</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience section-padding">
+        <div class="container">
+            <h2 class="section-title reveal">Experience</h2>
+            <p class="section-subtitle reveal" style="text-align: center; color: var(--text-secondary); margin-bottom: 50px; font-size: 1.1rem; max-width: 800px; margin-left: auto; margin-right: auto;">My professional journey across 5 amazing internships, building real-world solutions.</p>
+            
+            <div class="snake-container">
+                <!-- ROW 1 (Left to Right) -->
+                <div class="snake-row">
+                    <div class="snake-line"></div>
+                    <div class="snake-curve right"></div>
+                    
+                    <!-- Internship 1 -->
+                    <div class="snake-item reveal">
+                        <div class="snake-dot"><i>1</i></div>
+                        <div class="snake-card glass-card magnetic">
+                            <span class="timeline-date" style="display:block; margin-bottom: 8px;">EduSkills Cohort 13</span>
+                            <h3>Python Fullstack Developer</h3>
+                            <h4>EduSkills Foundation</h4>
+                            <p>Completed an intensive internship program focusing on Python full-stack development, building comprehensive web applications and mastering both frontend and backend technologies.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Internship 2 -->
+                    <div class="snake-item reveal" style="transition-delay: 0.1s;">
+                        <div class="snake-dot"><i>2</i></div>
+                        <div class="snake-card glass-card magnetic">
+                            <span class="timeline-date" style="display:block; margin-bottom: 8px;">EduSkills Cohort 14</span>
+                            <h3>ANSYS Fluids Dynamics</h3>
+                            <h4>EduSkills Foundation</h4>
+                            <p>Gained hands-on experience in computational fluid dynamics using ANSYS, analyzing fluid flows and solving complex engineering simulations.</p>
+                        </div>
+                    </div>
+
+                    <!-- Internship 3 -->
+                    <div class="snake-item reveal" style="transition-delay: 0.2s;">
+                        <div class="snake-dot"><i>3</i></div>
+                        <div class="snake-card glass-card magnetic">
+                            <span class="timeline-date" style="display:block; margin-bottom: 8px;">EduSkills Cohort 15</span>
+                            <h3>Siemens Data Science Master</h3>
+                            <h4>EduSkills Foundation</h4>
+                            <p>Specialized in data science methodologies using Siemens platforms, focusing on data analysis, machine learning models, and extracting actionable insights from complex datasets.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROW 2 (Right to Left) -->
+                <div class="snake-row reverse">
+                    <div class="snake-line"></div>
+                    
+                    <!-- Internship 4 (Appears on the right, under 3) -->
+                    <div class="snake-item reveal" style="transition-delay: 0.3s;">
+                        <div class="snake-dot"><i>4</i></div>
+                        <div class="snake-card glass-card magnetic">
+                            <span class="timeline-date" style="display:block; margin-bottom: 8px;">EduSkills Cohort 16</span>
+                            <h3>SQL & Database Management</h3>
+                            <h4>EduSkills Foundation</h4>
+                            <p>Developed strong proficiency in database design, SQL querying, and managing relational database management systems for scalable applications.</p>
+                        </div>
+                    </div>
+
+                    <!-- Internship 5 (Appears in the middle, under 2) -->
+                    <div class="snake-item reveal" style="transition-delay: 0.4s;">
+                        <div class="snake-dot"><i>5</i></div>
+                        <div class="snake-card glass-card magnetic">
+                            <span class="timeline-date" style="display:block; margin-bottom: 8px;">Internship</span>
+                            <h3>JDCOEM Intern</h3>
+                            <h4>JD College of Engineering and Management</h4>
+                            <p>Worked on an internship project at JDCOEM, applying my skills to solve real-world problems and gaining valuable industry experience.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Empty Item to maintain grid alignment (appears on left) -->
+                    <div class="snake-item empty"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section-padding">
+        <div class="container">
+            <h2 class="section-title reveal">Get In <span class="highlight">Touch</span></h2>
+            
+            <div class="contact-wrapper">
+
+                
+                <!-- Contact Form on the Right -->
+                <div class="contact-content glass-card reveal">
+                <form class="contact-form">
+                    <div class="input-group">
+                        <input type="text" required>
+                        <label>Your Name</label>
+                        <span class="line"></span>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" required>
+                        <label>Your Email</label>
+                        <span class="line"></span>
+                    </div>
+                    <div class="input-group">
+                        <textarea required rows="4"></textarea>
+                        <label>Your Message</label>
+                        <span class="line"></span>
+                    </div>
+                    <button type="submit" class="btn primary submit-btn magnetic">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/utkarsh-dharmik-a1a073421?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="magnetic" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://github.com/utkarshdharm977-hash" class="magnetic" target="_blank"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://wa.me/918087412366" class="magnetic" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://www.instagram.com/utkarshdharmik?igsh=cjh2MW1tNDRsbHll" class="magnetic" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Utkarsh Dharmik. Designed & Built with <i class="fa-solid fa-heart glowing-heart"></i></p>
+    </footer>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+    <script>
+        // Hide Spline Logo
+        setInterval(() => {
+            document.querySelectorAll('spline-viewer').forEach(viewer => {
+                if (viewer.shadowRoot) {
+                    const logo = viewer.shadowRoot.querySelector('#logo');
+                    if (logo) logo.style.display = 'none';
+                }
+            });
+        }, 1000);
+    </script>
+</body>
+</html>
