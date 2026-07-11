@@ -196,7 +196,7 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
         }
         
         // Check if element contains stats counters
-        if (entry.target.classList.contains('about-text')) {
+        if (entry.target.classList.contains('about-content')) {
             counters.forEach(counter => {
                 const updateCount = () => {
                     const target = +counter.getAttribute('data-target');
